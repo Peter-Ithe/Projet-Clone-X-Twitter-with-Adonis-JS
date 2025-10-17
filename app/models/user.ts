@@ -11,20 +11,35 @@ const AuthFinder = withAuthFinder(() => hash.use('scrypt'), {
 
 export default class User extends compose(BaseModel, AuthFinder) {
   @column({ isPrimary: true })
-  declare id: number
-
-  @column()
-  declare fullName: string | null
+  declare id: bigint
 
   @column()
   declare email: string
 
-  @column({ serializeAs: null })
+  @column()
+  declare username: string
+
+  @column({ serializeAs: null }) // ne pas renvoyer le mot de passe dans les réponses JSON
   declare password: string
+
+  @column()
+  declare bio: string | null
+
+  @column({ columnName: 'avatar_url' })
+  declare avatarUrl: string | null
+
+  @column({ columnName: 'is_private' })
+  declare isPrivate: boolean
+
+  @column.dateTime({ columnName: 'email_verified_at' })
+  declare emailVerifiedAt: DateTime | null
+
+  @column.dateTime({ columnName: 'last_login_at' })
+  declare lastLoginAt: DateTime | null
 
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime
 
   @column.dateTime({ autoCreate: true, autoUpdate: true })
-  declare updatedAt: DateTime | null
+  declare updatedAt: DateTime
 }
