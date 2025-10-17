@@ -3,14 +3,14 @@
 
 <h1 class="text-center">{{title}}</h1>
 
-<form action="" method="post" class="w-75 mx-auto p-4 bg-light rounded">
+<form action="" method="post" class="w-75 mx-auto p-4 bg-light rounded" enctype="multipart/form-data">
     {{ csrfField() }}
     @!component('components/input', { name : 'username', label : 'Nom utilisateur' })
     @!component('components/input', { name : 'email', label : 'Adresse mail', type : 'email' })
     @!component('components/input', { name : 'password', label : 'Mot de passe', type : 'password' })
     @!component('components/input', { name : 'avatar_url', label : 'Photo de profil', type : 'file' })
     @!component('components/input', { name : 'is_private', label : 'Privé ?', type : 'checkbox' })
-    <button type="submit">{{title}}</button>
+    <button type="submit" class="btn btn-soft btn-primary">{{title}}</button>
 </form>
 
 @include('partials/footer')

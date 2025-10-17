@@ -1,7 +1,4 @@
 @import "tailwindcss";
-
-/* removed unknown at-rule @source "../views"; */
-
 * {
   margin: 0;
   padding: 0;
