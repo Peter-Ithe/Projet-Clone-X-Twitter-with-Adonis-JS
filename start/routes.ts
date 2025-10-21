@@ -10,7 +10,7 @@
 import AuthController from '#controllers/auth_controller'
 import router from '@adonisjs/core/services/router'
 
-router.on('/').render('pages/home').as('home')
+router.on('/').render('pages/landing').as('landing')
 
 router.get('/register', [AuthController, 'register']).as('auth.register')
 router.post('/register', [AuthController, 'store']).as('auth.store')

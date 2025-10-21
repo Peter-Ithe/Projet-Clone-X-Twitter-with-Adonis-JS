@@ -24,7 +24,7 @@ export default class AuthController {
         const user = await User.create({ username, email, password, avatarUrl: filePath, isPrivate: is_private })
         await auth.use('web').login(user)
         session.flash("success", "Inscription réussi !!!")
-        return response.redirect().toRoute('auth.login')
+        return response.redirect().toRoute('home')
     }
 
     async login({ view }: HttpContext) {
@@ -38,8 +38,10 @@ export default class AuthController {
             session.flash("success", "Connexion réussi !!!")
             return response.redirect().toRoute('home')
         } catch (error: any) {
-            if (error.message === 'E_INVALID_CREDENTIALS') {
-                session.flash('error', error.message)
+            if (error.code === 'E_INVALID_AUTH_UID' || error.code === 'E_INVALID_AUTH_PASSWORD') {
+                session.flash('error', 'Erreur de connexion')
+            } else {
+                session.flash('error', 'Identifiants invalides')
             }
             return response.redirect().back()
         }

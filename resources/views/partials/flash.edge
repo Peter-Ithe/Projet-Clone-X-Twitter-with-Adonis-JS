@@ -4,8 +4,9 @@
     </div>
 @end
 
-@error('E_INVALID_CREDENTIALS')
+@if(flashMessages.has('error')) 
     <div class="alert alert-danger">
-        {{message}}
+        {{flashMessages.get('error')}}
     </div>
 @end
+
