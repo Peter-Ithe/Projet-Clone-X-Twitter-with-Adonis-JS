@@ -1,0 +1,6 @@
+@include('partials/header')
+<p>Bonjour {{ username }},</p>
+<p>Merci pour votre inscription. Cliquez sur le lien ci-dessous pour vérifier votre adresse email :</p>
+<p><a href="{{ url }}">{{ url }}</a></p>
+<p>Ce lien expire dans 60 minutes.</p>
+@include('partials/footer')

@@ -8,11 +8,19 @@
 */
 
 import AuthController from '#controllers/auth_controller'
+import TweetsController from '#controllers/tweets_controller'
 import router from '@adonisjs/core/services/router'
 
 router.on('/').render('pages/landing').as('landing')
+router.get('/home', [TweetsController, 'home']).as('home')
 
 router.get('/register', [AuthController, 'register']).as('auth.register')
 router.post('/register', [AuthController, 'store']).as('auth.store')
 router.get('/login', [AuthController, 'login']).as('auth.login')
-router.post('/login', [AuthController, 'handleLogin'])
+router.post('/login', [AuthController, 'handleLogin']).as('handle.login')
+router.get('/resend', [AuthController, 'showResend']).as('auth.resend.form')
+router.post('/resend', [AuthController, 'resend']).as('auth.resend.email')
+
+router.get('/verify/:token', [AuthController, 'verifyEmail']).as('auth.verify')
+
+router.post('/logout', [AuthController, 'logout']).as('auth.logout')
