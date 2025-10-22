@@ -1,0 +1,42 @@
+@let(baseClasses = 'btn-custom')
+@let(colorClasses = '')
+@if(color === 'white')
+  @assign(colorClasses = 'bg-white items-center justify-center rounded-[32px] text-[15px] font-normal w-[250px]')
+@elseif(color === 'blue')
+  @assign(colorClasses = 'bg-[#1D9BF0] text-[15px] text-white font-bold w-[250px] center')
+@elseif(color === 'black')
+  @assign(colorClasses = 'bg-black text-[15px] text-[#1D9BF0] font-bold w-[250px] rounded-[32px] mb-10 border border-[#71767B]')
+@elseif(color === 'warning')
+  @assign(colorClasses = 'bg-yellow-500 hover:bg-yellow-600 text-black')
+@else
+  @assign(colorClasses = 'bg-gray-200 hover:bg-gray-300 text-black')
+@endif
+@if(href)
+  <a href="{{ href }}">
+@endif
+<button
+  type="{{ type ?? 'button' }}"
+  class="{{ baseClasses }} {{ colorClasses }}"
+>
+  @if(image)
+    <img src="{{ image }}" alt="icon"/>
+  @endif
+  {{ text }}
+</button>
+@if(href)
+  </a>
+@endif
+
+
+
+
+
+
+
+
+
+
+
+
+
+
