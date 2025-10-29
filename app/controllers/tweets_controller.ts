@@ -1,7 +1,33 @@
-import type { HttpContext } from '@adonisjs/core/http'
+import { posterTweetValidator } from '#validators/tweet'
+import { HttpContext } from '@adonisjs/core/http'
+import app from '@adonisjs/core/services/app'
+import { randomUUID } from 'crypto'
+import Tweet from '#models/tweet'
 
 export default class TweetsController {
-    async home({ view } : HttpContext){
+    async home({ view }: HttpContext) {
         return view.render('pages/tweet/home')
+    }
+    async create({ view }: HttpContext) {
+        return view.render('pages/tweet/create_tweet')
+    }
+    async store({ request, auth, response, session }: HttpContext) {
+        try {
+            const { body, media_url } = await request.validateUsing(posterTweetValidator)
+            let filePath: string | null = null
+            if (media_url) {
+                await media_url.move(app.makePath("public/posts"), { name: `${randomUUID()}.${media_url.extname}` })
+                filePath = `posts/${media_url?.fileName}`
+            }
+            await Tweet.create({ body, mediaUrl: filePath, userId: Number(auth.user!.id) })
+            session.flash('success', 'Votre tweet a été posté !')
+            return response.redirect().toRoute('home')
+        } catch (error: any) {
+            console.error('Erreur création tweet:', error)
+            session.flash('error', 'Un problème est survenu')
+            return response.redirect().back()
+
+        }
+
     }
 }
