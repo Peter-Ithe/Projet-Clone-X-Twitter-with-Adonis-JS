@@ -3,4 +3,15 @@
 
 <h1 class="text-red-600">HOME</h1>
 
+<form action="{{ route('tweet.store') }}" method="post" class="w-75 mx-auto p-4 bg-light rounded" enctype="multipart/form-data">
+    {{ csrfField() }}
+    @!component('components/input', { name : 'body', label : 'Contenu', type : 'textarea', value : old('body') })
+    @!component('components/input', { name : 'media_url', label : 'Image', type : 'file' })
+    @!component('components/button_primary', {
+        text: "Poster",
+        color: 'white_s',
+        type: 'submit'
+        })
+</form>
+
 @include('partials/footer')
