@@ -10,9 +10,11 @@
 import AuthController from '#controllers/auth_controller'
 import TweetsController from '#controllers/tweets_controller'
 import router from '@adonisjs/core/services/router'
+import { middleware } from './kernel.js'
 
 router.on('/').render('pages/landing').as('landing')
 router.get('/home', [TweetsController, 'home']).as('home')
+router.post('/home', [TweetsController, 'store']).as('tweet.store').use(middleware.auth())
 
 router.get('/register', [AuthController, 'register']).as('auth.register')
 router.post('/register', [AuthController, 'store']).as('auth.store')
@@ -23,4 +25,4 @@ router.post('/resend', [AuthController, 'resend']).as('auth.resend.email')
 
 router.get('/verify/:token', [AuthController, 'verifyEmail']).as('auth.verify')
 
-router.post('/logout', [AuthController, 'logout']).as('auth.logout')
+router.post('/logout', [AuthController, 'logout']).as('auth.logout').use(middleware.auth())
