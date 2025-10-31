@@ -9,7 +9,12 @@
         <img src="{{ tweet.mediaUrl }}" alt="" class="object-contain rounded-[15px] my-6">
         <div class="flex text-[11px] text-[#71767B]">
             <div class="flex">
-                <img src="resources/images/like_logo.png" alt="">
+                <form method="POST" action="{{ route('tweets.like', { id: tweet.id }) }}" class="mt-2">
+                    {{ csrfField() }}
+                    <button type="submit" class="text-sm text-gray-400 hover:text-red-500 transition">
+                        ❤️ Like
+                    </button>
+                </form>
                 <span>{{tweet.likesCount}}</span>
             </div>
             <div class="flex">
