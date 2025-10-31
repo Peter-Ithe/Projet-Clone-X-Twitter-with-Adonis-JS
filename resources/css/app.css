@@ -21,6 +21,38 @@ h2 {
 main {
   padding : 2.5% 15%;
 }
+#input-tweet-content{
+    height: 50px;
+    width: 77%;
+    color: white;
+}
+#input-tweet-content::placeholder{
+    color: #6E767D;
+}
+.img-profile{
+    width: 30px;
+    height: 30px;
+    object-fit: cover;
+    border-radius: 100%;
+}
+.post-container{
+  width: 100%;
+  margin-top: 10px;
+  gap: 15px;
+  padding: 15px;
+  display: flex;
+  border-bottom: 1px solid #2F3336;
+
+}
+.utilitaires-post {
+  display: flex;
+  gap: 1rem;
+}
+.utilitaires-post img{
+  width: 13px;
+  height: 13px;
+}
+
 .btn-custom {
   padding: 5px 16px;       
   border-radius: 32px;       
@@ -37,6 +69,27 @@ main {
 .ou-bar{
   margin-bottom: 15px;
 }
+
+.menu {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    align-items: center;
+    font-size: 15px;
+}
+.menu:hover{
+    cursor: pointer;
+}
+.menu img {
+    width: 15px;
+    height: 15px;
+    object-fit: contain;
+}
+#home{
+    width: 30%;
+    display: block;
+}
+
 footer {
     display: flex;
     flex-direction: column;

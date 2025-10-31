@@ -1,0 +1,31 @@
+@each(tweet in tweets)
+<div class="flex border-[#2F3336] border-t-1 border-x-1 text-white p-6">
+    <img src="{{ tweet.user.avatarUrl }}" alt="Tweet numéro : {{ tweet.id }} de {{ tweet.user.username }}"
+        class="w-10 h-10 object-contain rounded-full">
+    <div>
+        <span class="font-semibold">{{ tweet.user.username }}</span>
+        <span class="text-[#71767B] text-[12px]">{{tweet.user.email}}</span>
+        <span class="block text-[12px]">{{ tweet.body }}</span>
+        <img src="{{ tweet.mediaUrl }}" alt="" class="object-contain rounded-[15px] my-6">
+        <div class="flex text-[11px] text-[#71767B]">
+            <div class="flex">
+                <img src="resources/images/like_logo.png" alt="">
+                <span>{{tweet.likesCount}}</span>
+            </div>
+            <div class="flex">
+                <img src="resources/images/like_logo" alt="">
+                <span></span>
+            </div>
+            <div class="flex">
+                <img src="resources/images/like_logo" alt="">
+                <span></span>
+            </div>
+            <div class="flex">
+                <img src="resources/images/like_logo" alt="">
+                <span></span>
+            </div>
+        </div>
+    </div>
+
+</div>
+@end

@@ -13,7 +13,7 @@ import router from '@adonisjs/core/services/router'
 import { middleware } from './kernel.js'
 
 router.on('/').render('pages/landing').as('landing')
-router.get('/home', [TweetsController, 'home']).as('home')
+router.get('/home', [TweetsController, 'home']).as('home').use(middleware.auth())
 router.post('/home', [TweetsController, 'store']).as('tweet.store').use(middleware.auth())
 
 router.get('/register', [AuthController, 'register']).as('auth.register')

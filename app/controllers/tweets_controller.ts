@@ -5,8 +5,15 @@ import { randomUUID } from 'crypto'
 import Tweet from '#models/tweet'
 
 export default class TweetsController {
-    async home({ view }: HttpContext) {
-        return view.render('pages/tweet/home')
+    async home({ view, auth }: HttpContext) {
+        const user = auth.user
+        const tweets = await Tweet
+                        .query()
+                        .orderBy('created_at', 'desc')
+                        .select('id', 'user_id', 'body', 'mediaUrl', 'likesCount')
+                        .preload('user', (u) => u.select('username', 'avatarUrl', 'email'))
+
+        return view.render('pages/tweet/home', {user, tweets})
     }
     async create({ view }: HttpContext) {
         return view.render('pages/tweet/create_tweet')
