@@ -8,12 +8,12 @@ export default class TweetsController {
     async home({ view, auth }: HttpContext) {
         const user = auth.user
         const tweets = await Tweet
-                        .query()
-                        .orderBy('created_at', 'desc')
-                        .select('id', 'user_id', 'body', 'mediaUrl', 'likesCount')
-                        .preload('user', (u) => u.select('username', 'avatarUrl', 'email'))
+            .query()
+            .orderBy('created_at', 'desc')
+            .select('id', 'user_id', 'body', 'mediaUrl', 'likesCount')
+            .preload('user', (u) => u.select('username', 'avatarUrl', 'email'))
 
-        return view.render('pages/tweet/home', {user, tweets})
+        return view.render('pages/tweet/home', { user, tweets })
     }
     async create({ view }: HttpContext) {
         return view.render('pages/tweet/create_tweet')
@@ -37,4 +37,49 @@ export default class TweetsController {
         }
 
     }
+
+    async retweet({ params, auth, response }: HttpContext) {
+        const user = auth.user!
+        const originalTweet = await Tweet.find(params.id)
+
+        if (!originalTweet) {
+            return response.status(404).json({ error: 'Tweet introuvable' })
+        }
+
+        // Vérifie si l'utilisateur a déjà retweeté ce tweet
+        const existingRetweet = await Tweet.query()
+            .where('user_id', Number(user.id))
+            .andWhere('parent_id', originalTweet.id)
+            .first()
+
+        if (existingRetweet) {
+            // Déjà retweeté → suppression
+            await existingRetweet.delete()
+            originalTweet.retweetsCount = (originalTweet.retweetsCount || 0) - 1
+            await originalTweet.save()
+
+            return response.json({
+                retweeted: false,
+                retweetsCount: originalTweet.retweetsCount, // ✅ bien nommé
+            })
+        }
+
+        // Sinon → création du retweet
+        await Tweet.create({
+            userId: Number(user.id),
+            parentId: originalTweet.id,
+            body: originalTweet.body,
+            mediaUrl: originalTweet.mediaUrl,
+        })
+
+        originalTweet.retweetsCount = (originalTweet.retweetsCount || 0) + 1
+        await originalTweet.save()
+
+        return response.json({
+            retweeted: true,
+            retweetsCount: originalTweet.retweetsCount, // ✅ le nom exact
+        })
+    }
+
+
 }
