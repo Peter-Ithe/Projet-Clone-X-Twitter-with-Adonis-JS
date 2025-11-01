@@ -8,9 +8,11 @@
             <button class="border-b-4 border-[#1D9BF0] w-30 h-[40px]">Pour vous</button>
             <button>Abonnements</button>
         </div>
-        @include('partials/form_tweet')
-        <div class="text-white flex gap-2 flex-col">
-            @include('partials/tweet')
+        <div class="h-130 overflow-auto">
+            @include('partials/form_tweet')
+            <div class="text-white flex gap-2 flex-col">
+                @include('partials/tweet')
+            </div>
         </div>
     </section>
     <div class="w-50">

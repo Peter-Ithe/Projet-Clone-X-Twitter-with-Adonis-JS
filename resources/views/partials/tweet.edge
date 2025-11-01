@@ -18,8 +18,13 @@
                 <span>{{tweet.likesCount}}</span>
             </div>
             <div class="flex">
-                <img src="resources/images/like_logo" alt="">
-                <span></span>
+                <form method="POST" action="{{ route('tweets.retweet', { id: tweet.id }) }}" class="mt-2">
+                    {{ csrfField() }}
+                    <button type="submit" class="text-sm text-gray-400 hover:text-blue-500 transition">
+                        <> Retweet
+                    </button>
+                </form>
+                <span class="text-sm text-gray-400">{{tweet.retweetsCount}}</span>
             </div>
             <div class="flex">
                 <img src="resources/images/like_logo" alt="">
