@@ -5,6 +5,7 @@ import { BaseModel, column, hasMany } from '@adonisjs/lucid/orm'
 import { withAuthFinder } from '@adonisjs/auth/mixins/lucid'
 import Like from '#models/like'
 import type { HasMany } from '@adonisjs/lucid/types/relations'
+import Follow from '#models/follow'
 
 const AuthFinder = withAuthFinder(() => hash.use('scrypt'), {
   uids: ['email'],
@@ -41,6 +42,14 @@ export default class User extends compose(BaseModel, AuthFinder) {
 
   @hasMany(() => Like)
   declare likes: HasMany<typeof Like>
+
+  // Les gens qui ME suivent
+  @hasMany(() => Follow, { foreignKey: 'followingId' })
+  declare followers: HasMany<typeof Follow>  // <-- Type HasMany, PAS DateTime
+
+  // Les gens que JE suis
+  @hasMany(() => Follow, { foreignKey: 'followerId' })
+  declare following: HasMany<typeof Follow>
 
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime
