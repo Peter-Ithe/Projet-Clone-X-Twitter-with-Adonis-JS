@@ -2,23 +2,51 @@
     <img src="{{ user.avatarUrl }}" alt="Photo de profil" class="w-10 h-10 object-contain rounded-full">
     <form action="{{ route('tweet.store') }}" method="post" class="w-[80%]" enctype="multipart/form-data">
         {{ csrfField() }}
-        <textarea id="body" name="body" placeholder="Quoi de neuf ?" class="w-full resize-none outline-none border-none text-white placeholder:text-gray-400 placeholder:italic"></textarea>
-        <div class="w-full flex justify-end">
-            @!component('components/button_primary', {
-            text: "Poster",
-            color: 'white_s',
-            type: 'submit'
-            })
-        </div>
-        <div class="utilitaires-post">
-            <div>
-                <input type="file" id="media_url" name="media_url" accept="image/*" style="display: none;">
-                <img src="resources/images/gallery_logo.png" alt="Galerie icone" id="btn_gallery">
+        <textarea id="body" name="body" placeholder="Quoi de neuf ?"
+            class="w-full resize-none outline-none border-none text-white placeholder:text-gray-400 placeholder:italic"></textarea>
+
+        <div class="flex items-center justify-between w-full">
+            <div class="utilitaires-post">
+                <span>
+                    <input type="file" id="media_url" name="media_url" accept="image/*" style="display: none;">
+                    <img src="resources/images/gallery_logo.png" alt="Galerie icone" id="btn_gallery">
+                </span>
+                <img src="resources/images/gif_logo.png" alt="Gif icone">
+                <img src="resources/images/sondage_logo.png" alt="Icone sondage">
+                <img src="resources/images/stickers_logo.png" alt="Stickers icone">
+                <img src="resources/images/event_logo.png" alt="Event icone">
             </div>
-            <img src="resources/images/gif_logo.png" alt="Gif icone">
-            <img src="resources/images/sondage_logo.png" alt="Icone sondage">
-            <img src="resources/images/stickers_logo.png" alt="Stickers icone">
-            <img src="resources/images/event_logo.png" alt="Event icone">
+            <div>
+                @!component('components/button_primary', {
+                text: "Poster",
+                color: 'white_s',
+                type: 'submit'
+                })
+            </div>
         </div>
     </form>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const fileInput = document.getElementById('media_url');
+            const galleryButton = document.getElementById('btn_gallery');
+
+            if (galleryButton && fileInput) {
+                galleryButton.addEventListener('click', () => {
+                    fileInput.click(); // 💥 Ouvre la boîte de dialogue d’upload
+                });
+
+                // (Optionnel) Afficher un aperçu après sélection
+                fileInput.addEventListener('change', (event) => {
+                    const file = event.target.files[0];
+                    if (file) {
+                        const reader = new FileReader();
+                        reader.onload = (e) => {
+                            galleryButton.src = e.target.result; // remplace l’icône par l’image uploadée
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                });
+            }
+        });
+    </script>
 </div>

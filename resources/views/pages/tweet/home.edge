@@ -3,19 +3,19 @@
 
 <main class="flex w-full h-full">
     @include('partials/nav')
-    <section class="w-100 h-100 border-[#2F3336] border-x-1">
-        <div class="flex text-white text-[13px] justify-around fixed bg-black w-100 top-0 h-[40px]">
-            <button class="border-b-4 border-[#1D9BF0] w-30 h-[40px]">Pour vous</button>
-            <button>Abonnements</button>
+    <section class="w-[50%] h-full border-[#2F3336] border-x-1">
+        <div class="flex text-white text-[13px] justify-center w-[34%] items-center fixed bg-black top-0 h-[50px]">
+            <button class="border-b-4 border-[#1D9BF0] w-[50%] h-[50px]">Pour vous</button>
+            <button class="w-[50%] h-[50px]">Abonnements</button>
         </div>
-        <div class="h-130 overflow-auto">
+        <div class="h-full overflow-auto">
             @include('partials/form_tweet')
             <div class="text-white flex gap-2 flex-col">
                 @include('partials/tweet')
             </div>
         </div>
     </section>
-    <div class="w-50">
+    <div class="w-[25%] bg-red-600">
 
     </div>
 </main>

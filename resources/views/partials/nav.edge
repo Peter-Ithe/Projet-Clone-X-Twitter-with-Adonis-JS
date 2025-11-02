@@ -1,4 +1,4 @@
-<nav class="flex flex-col text-white w-45 gap-[15px]">
+<nav class="flex flex-col text-white w-[25%] h-full gap-[15px]">
     <img src="resources/images/x_icon.png" alt="" class="w-[27px] mt-[20px]">
     <div class="menu" id="btnHome">
         <img src="resources/images/home_icon.png" alt="">
@@ -53,8 +53,8 @@
 
     <div class="flex gap-2 items-center">
         @if(auth.isAuthenticated)
-        <img src="{{ auth.user.avatarUrl }}" class="w-6 h-6 object-contain rounded-full" alt="">
-        <div class="flex flex-col w-45 text-[11px]">
+        <img src="{{ auth.user.avatarUrl }}" class="w-12 h-12 object-contain rounded-full" alt="">
+        <div class="flex flex-col w-[63%] text-[15px]">
             <span class="font-bold text-white">{{ auth.user.username }}</span>
             <span class="text-[#71767B]">{{ auth.user.email }}</span>
         </div>
