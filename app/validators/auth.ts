@@ -23,8 +23,8 @@ export const registerValidator = vine.compile(
         password: vine.string().minLength(8).maxLength(255),
         bio: vine.string().optional().nullable(),
         avatar_url: vine.file({extnames : ["jpg", "png"], size : "10mb"}).optional().nullable(),
-        is_private: vine.boolean().optional(),
-    })
+        is_private: vine.boolean().transform((val) => Boolean(val)).optional(),
+    }),
 )
 
 export const loginValidator = vine.compile(

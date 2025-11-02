@@ -21,6 +21,7 @@ export default class AuthController {
 
     async store({ request, session, response }: HttpContext) {
         try {
+            console.log('✅ Requête reçue avec :', request.all())
             const { username, email, password, avatar_url, is_private } = await request.validateUsing(registerValidator)
             if (!avatar_url) {
                 const png = toPng(username, 100)
@@ -32,14 +33,17 @@ export default class AuthController {
             const user = await User.create({ username, email, password, avatarUrl: filePath, isPrivate: is_private })
 
             await EmailVerificationService.createAndSend(user)
+            
             session.flash("success", "Inscription réussie, Vérifiez votre email pour activer votre compte.")
             
             return response.redirect().toRoute('auth.login')
         } catch (error: any) {
-            if (error.code === 'E_INVALID_AUTH_UID' || error.code === 'E_INVALID_AUTH_PASSWORD') {
-                session.flash('error', 'Erreur de connexion')
-            } else {
+            if (error.code === 'E_VALIDATION_ERROR') {
+                console.log('Erreur de par identifiants')
                 session.flash('error', 'Identifiants existants')
+            } else {
+                console.log('Erreur de connexion')
+                session.flash('error', 'Erreur de connexion')
             }
             return response.redirect().back()
         }

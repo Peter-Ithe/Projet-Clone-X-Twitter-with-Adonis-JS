@@ -34,6 +34,20 @@ main {
   transition: all 200ms; 
   margin-bottom: 15px;  
 }
+.champ_container {
+    border: solid 1px #333639;
+    color: #71767B;
+    width: 300px;
+    height: 40px;
+    padding: 3px;
+    margin: 10px 0px;
+    font-size: 17px;
+    font-weight: 400;
+}
+.error-input {
+  border: 1px solid #ef4444;
+  background-color: #fee2e2;
+}
 .ou-bar{
   margin-bottom: 15px;
 }

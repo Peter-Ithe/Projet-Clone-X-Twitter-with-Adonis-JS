@@ -1,7 +1,7 @@
 @let(baseClasses = 'btn-custom')
 @let(colorClasses = '')
 @if(color === 'white')
-  @assign(colorClasses = 'bg-white items-center justify-center rounded-[32px] text-[15px] font-normal w-[250px]')
+  @assign(colorClasses = 'bg-white text-black items-center justify-center rounded-[32px] text-[15px] font-normal w-[250px]')
 @elseif(color === 'blue')
   @assign(colorClasses = 'bg-[#1D9BF0] text-[15px] text-white font-bold w-[250px] center')
 @elseif(color === 'black')
@@ -12,11 +12,12 @@
   @assign(colorClasses = 'bg-gray-200 hover:bg-gray-300 text-black')
 @endif
 @if(href)
-  <a href="{{ href }}">
+  <a href="{{ href }}" up-target="{{target}}">
 @endif
 <button
   type="{{ type ?? 'button' }}"
   class="{{ baseClasses }} {{ colorClasses }}"
+  
 >
   @if(image)
     <img src="{{ image }}" alt="icon"/>

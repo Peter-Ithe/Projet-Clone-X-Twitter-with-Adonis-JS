@@ -1,23 +1,27 @@
 @include('partials/header')
 
-<h1>Renvoyer l'email de vérification</h1>
 
-  @if(flashMessages.get('info'))
-    <div class="info">{{ flashMessages.get('info') }}</div>
-  @endif
-  @if(flashMessages.get('success'))
-    <div class="ok">{{ flashMessages.get('success') }}</div>
-  @endif
-  @if(flashMessages.get('error'))
-    <div class="err">{{ flashMessages.get('error') }}</div>
-  @endif
+@if(flashMessages.get('info'))
+<div class="info">{{ flashMessages.get('info') }}</div>
+@endif
+@if(flashMessages.get('success'))
+<div class="ok">{{ flashMessages.get('success') }}</div>
+@endif
+@if(flashMessages.get('error'))
+<div class="err">{{ flashMessages.get('error') }}</div>
+@endif
 
-  <form method="POST" action="{{ route('auth.resend.email') }}">
-    {{ csrfField() }}
-    <label>Email</label>
-    <input type="email" name="email" required />
-    <button type="submit">Renvoyer</button>
-  </form>
+<form method="POST" action="{{ route('auth.resend.email') }}" class="text-white">
+  {{ csrfField() }}
+  <h1>Renvoyer l'email de vérification</h1>
+  <label>Email</label>
+  @!component('components/input', { name : 'email', legend : 'Adresse mail', type : 'email', classe: 'champ_container'
+  })
+  @!component('components/button_primary', {
+  text: "Renvoyer",
+  color: 'white',
+  type: 'submit'
+  })
+</form>
 
 @include('partials/footer')
-

@@ -21,8 +21,10 @@
             <img src="resources/images/Line_Horizontal.png" alt="Line" class="inline">
         </div>
         @!component('components/button_primary', {
+        href: route('auth.register'),
         text: 'Créer un compte',
-        color: 'blue'
+        color: 'blue',
+        target: 'new'
         })
         <p class="text-[#71767B] mt-[10px] mb-[60px] w-[300px] text-[10px]">En vous inscrivant, vous acceptez les
             <a href="https://x.com/tos" class="text-[#1D9BF0] underline decoration-[#1D9BF0]">Conditions
@@ -34,6 +36,7 @@
         </p>
         <h3 class="text-white font-bold text-[17px] mb-[10px]">Vous avez déjà un compte ?</h3>
         @!component('components/button_primary', {
+        href: route('auth.login'),
         text: 'Se connecter',
         color: 'black'
         })
