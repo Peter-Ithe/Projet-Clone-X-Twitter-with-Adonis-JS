@@ -2,6 +2,11 @@
   @if(label) 
     <label for="{{name}}" name="{{name}}">{{label}}</label>
   @end
+  @if(type === 'textarea')
+
+    <textarea name="{{name}}" id="{{name}}" class="{{cls || 'form-control'}}">{{ value || ''}}</textarea>
+
+  @else
     <input type="{{type || 'text'}}" name="{{name}}" placeholder="{{legend}}" id="{{name}}" class="{{classe}}">
 </div>
 
@@ -9,4 +14,3 @@
   @each(message in $messages)
     <p class="text-red-600">{{ message }}</p>
   @end
-@end
