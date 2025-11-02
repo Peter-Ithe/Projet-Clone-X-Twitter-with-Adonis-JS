@@ -6,6 +6,7 @@ import { withAuthFinder } from '@adonisjs/auth/mixins/lucid'
 import Like from '#models/like'
 import type { HasMany } from '@adonisjs/lucid/types/relations'
 import Follow from '#models/follow'
+import Block from '#models/block'
 
 const AuthFinder = withAuthFinder(() => hash.use('scrypt'), {
   uids: ['email'],
@@ -50,6 +51,14 @@ export default class User extends compose(BaseModel, AuthFinder) {
   // Les gens que JE suis
   @hasMany(() => Follow, { foreignKey: 'followerId' })
   declare following: HasMany<typeof Follow>
+
+  // Les gens que j'ai bloqués
+  @hasMany(() => Block, { foreignKey: 'blockerId' })
+  declare blockedUsers: HasMany<typeof Block>
+
+  // Les gens qui m'ont bloqué
+  @hasMany(() => Block, { foreignKey: 'blockedId' })
+  declare blockedBy: HasMany<typeof Block>
 
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime
