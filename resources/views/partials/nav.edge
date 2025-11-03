@@ -1,49 +1,49 @@
 <nav class="flex flex-col text-white w-[25%] h-full gap-[15px]">
     <img src="resources/images/x_icon.png" alt="" class="w-[27px] mt-[20px]">
-    <div class="menu" id="btnHome">
+    <a href="{{ route('home') }}" class="menu" id="btnHome">
         <img src="resources/images/home_icon.png" alt="">
         <span>Accueil</span>
-    </div>
-    <div class="menu">
+    </a>
+    <a href="" class="menu">
         <img src="resources/images/search_icon.png" alt="">
         <span>Explorer</span>
-    </div>
-    <div class="menu">
+    </a>
+    <a href="" class="menu">
         <img src="resources/images/notif_icon.png" alt="">
         <span>Notifications</span>
-    </div>
-    <div class="menu">
+    </a>
+    <a href="" class="menu">
         <img src="resources/images/message_icon.png" alt="">
         <span>Messages</span>
-    </div>
-    <div class="menu">
+    </a>
+    <a href="" class="menu">
         <img src="resources/images/grok_icon.png" alt="">
         <span>Grok</span>
-    </div>
-    <div class="menu">
+    </a>
+    <a href="" class="menu">
         <img src="resources/images/signets_icon.png" alt="">
         <span>Signets</span>
-    </div>
-    <div class="menu">
+    </a>
+    <a href="" class="menu">
         <img src="resources/images/community_icon.png" alt="">
         <span>Communautés</span>
-    </div>
-    <div class="menu">
+    </a>
+    <a href="" class="menu">
         <img src="resources/images/x_icon1.png" alt="">
         <span>Premium</span>
-    </div>
-    <div class="menu">
+    </a>
+    <a href="" class="menu">
         <img src="resources/images/thunder_icon.png" alt="">
         <span>Organisations</span>
-    </div>
-    <div class="menu" id="btnProfil">
+    </a>
+    <a href="" class="menu" id="btnProfil">
         <img src="resources/images/profil_icon.png" alt="">
         <span>Profil</span>
-    </div>
-    <div class="menu">
+    </a>
+    <a href="" class="menu">
         <img src="resources/images/plus_icon.png" alt="">
         <span>plus</span>
-    </div>
+    </a>
 
     @!component('components/button_primary', {
     text: "Poster",
@@ -51,14 +51,14 @@
     type: 'submit'
     })
 
-    <div class="flex gap-2 items-center">
+    <a href="" class="flex gap-2 items-center">
         @if(auth.isAuthenticated)
         <img src="{{ auth.user.avatarUrl }}" class="w-12 h-12 object-contain rounded-full" alt="">
-        <div class="flex flex-col w-[63%] text-[15px]">
+        <div href="" class="flex flex-col w-[63%] text-[15px]">
             <span class="font-bold text-white">{{ auth.user.username }}</span>
             <span class="text-[#71767B]">{{ auth.user.email }}</span>
         </div>
         @end
         <img title="Se déconnecter" src="resources/images/points.png" alt="" id="btnLogout">
-    </div>
+    </a>
 </nav>

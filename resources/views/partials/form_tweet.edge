@@ -1,6 +1,6 @@
 <div class="post-container">
     <img src="{{ user.avatarUrl }}" alt="Photo de profil" class="w-10 h-10 object-contain rounded-full">
-    <form action="{{ route('tweet.store') }}" method="post" class="w-[80%]" enctype="multipart/form-data">
+    <form action="{{ route('tweets.store') }}" method="post" class="w-[80%]" enctype="multipart/form-data">
         {{ csrfField() }}
         <textarea id="body" name="body" placeholder="Quoi de neuf ?"
             class="w-full resize-none outline-none border-none text-white placeholder:text-gray-400 placeholder:italic"></textarea>

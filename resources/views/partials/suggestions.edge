@@ -1,0 +1,26 @@
+<div class="border border-[#2F3336] w-[350px] h-[350px] ml-[30px] rounded-[10px] flex flex-col items-start p-6">
+    <h2 class="font-bold text-[20px] text-white mb-3">Vous pourriez aimer</h2>
+
+    <ul class="w-full">
+        @if(suggestions && suggestions.length > 0)
+        @each(user in suggestions)
+        <li class="flex m-[15px] items-center justify-between">
+            <div class="flex">
+                <img src="{{ user.avatarUrl }}" alt="{{ user.username }}"
+                class="rounded-full w-[50px] h-[50px] object-cover mr-[10px]">
+            <div>
+                <span class="font-bold text-[15px] text-white block">{{ user.username }}</span>
+                <span class="font-light text-[#71767B] text-[15px]">{{ user.email }}</span>
+            </div>
+            </div>
+            <form action="{{ route('users.follow', { username: user.username }) }}" method="post" class="ml-auto">
+                {{ csrfField() }}
+                <button class="bg-white w-[77px] h-[32px] rounded-[32px] text-[15px] ml-[33px]">Suivre</button>
+            </form>
+        </li>
+        @endeach
+        @else
+        <li class="text-gray-400">Aucune suggestion pour l'instant 😢</li>
+        @endif
+    </ul>
+</div>

@@ -26,6 +26,7 @@ server.use([
   () => import('#middleware/container_bindings_middleware'),
   () => import('@adonisjs/static/static_middleware'),
   () => import('@adonisjs/vite/vite_middleware'),
+  () => import('#middleware/suggestions_middleware')
 ])
 
 /**
@@ -44,6 +45,8 @@ router.use([
  * the routes or the routes group.
  */
 export const middleware = router.named({
+  suggestions: () => import('#middleware/suggestions_middleware'),
+  emailVerified: () => import('#middleware/email_verified_middleware'),
   guest: () => import('#middleware/guest_middleware'),
   auth: () => import('#middleware/auth_middleware')
 })
