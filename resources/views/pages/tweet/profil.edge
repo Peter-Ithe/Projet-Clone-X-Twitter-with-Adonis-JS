@@ -1,0 +1,49 @@
+@let(title = 'Home')
+@include('partials/header')
+
+<main class="flex w-full h-full">
+    @include('partials/nav')
+    <section class="w-[50%]">
+        <div class="flex w-full gap-[40px] items-center border border-[#2F3336] px-[30px]">
+            <img src="resources/images/back_icon.png" alt="Icone de retour" id="back-home"
+                class="object-cover w-[15px] h-[15px]">
+            <div>
+                <span class="text-white font-bold text-[20px]">{{ user.username }}</span>
+                <span class="text-[#71767B] block text-[13px]">posts</span>
+            </div>
+        </div>
+        <div class="h-[95%] overflow-auto">
+            <div class="w-full relative">
+                <img src="resources/images/cover_image.png" alt="Photo de couverture" class="h-[200px]"
+                    id="photo-couverture">
+                <img src="{{ user.avatarUrl }}" alt="Photo de profil" class="img-profile" id="photo-profil">
+            </div>
+            <div class="flex justify-end items-center gap-2 my-[10px]">
+                <img src="resources/images/grok_icon.png" alt=""
+                    class="object-cover w-[30px] h-[30px] border border-[#71767B] p-[5px] rounded-[100%]">
+                <a href="{{ route('profile.edit') }}"
+                    class="text-white text-center font-bold w-[150px] h-[30px] rounded-[32px] border border-solid border-[#71767B]"
+                    id="edit-profil">Edit profil</a>
+            </div>
+            <div>
+                <span class="text-white block font-bold text-[25px]">{{user.username}}</span>
+                <span class="text-[#71767B]">{{user.email}}</span>
+            </div>
+            <span>{{user.bio}}</span>
+            <div class="my-[30px] flex justify-around">
+                <span class="nav-profil">Post</span>
+                <span class="nav-profil">Réponses</span>
+                <span class="nav-profil">Tweet marquants</span>
+                <span class="nav-profil">Articles</span>
+                <span class="nav-profil">Médias</span>
+                <span class="nav-profil">J'aime</span>
+            </div>
+            <div>
+                @include('partials/tweet')
+            </div>
+        </div>
+    </section>
+    <section class="w-[25%]">
+        @include('partials/suggestions')
+    </section>
+</main>

@@ -1,0 +1,27 @@
+@include('partials/header')
+
+<div class="text-white bg-[#5B708366] w-full h-full flex flex-col justify-center items-center">
+    <form action="{{ route('profile.update') }}" method="post" id="registerForm"
+        class="w-75 mx-auto p-4 bg-black w-[600px] h-[650px] rounded flex flex-col justify-center items-center"
+        enctype="multipart/form-data">
+        {{ csrfField() }}
+        <a href="{{ route('profile.show') }}">
+            <img src="resources/images/close_icon.png" alt="close icon">
+        </a>
+        <h2 class="text-white font-bold text-[30px] my-[25px] ml-[80px]">Modifier votre profil</h2>
+        @!component('components/input', { name : 'avatar_url', label: 'Photo de profil', type : 'file', classe:
+        'file-input file-input-info file-input-sm' })
+        @!component('components/input', { name : 'username', legend : 'Nom utilisateur', classe: 'champ_container' })
+        @!component('components/input', { name : 'bio', legend : 'Bio',type: 'textarea', classe: 'champ_container' })
+        @!component('components/button_primary', {
+        text: "Enregistrer les modifications",
+        color: 'white',
+        type: 'submit'
+        })
+        <span class="text-[#71767B] mt-[10px] mb-[60px] w-[310px]">Voulez-vous changez de mot de passe ?
+            <a href="{{route('auth.login')}}"
+                class="text-[#1D9BF0] underline decoration-[#1D9BF0] text-[15px]">Réinitialisez votre mot de passe</a>
+        </span>
+    </form>
+
+</div>
