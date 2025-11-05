@@ -10,30 +10,34 @@ export default class SuggestionsMiddleware {
 
       const followingIds = await Follow.query()
         .where('follower_id', Number(currentUser.id))
-        .select('following_id as followingId')
-        .then(rows => rows.map(r => r.followingId))
+        .select('following_id')
+        .then(rows => rows.map(r => r.followingId).filter(Boolean))
 
       const blockedIds = await Block.query()
         .where('blocker_id', Number(currentUser.id))
-        .select('blocked_id as blockedId')
-        .then(rows => rows.map(r => r.blockedId))
+        .select('blocked_id')
+        .then(rows => rows.map(r => r.blockedId).filter(Boolean))
 
       const blockedMeIds = await Block.query()
         .where('blocked_id', Number(currentUser.id))
-        .select('blocker_id as blockerId')
-        .then(rows => rows.map(r => r.blockerId))
+        .select('blocker_id')
+        .then(rows => rows.map(r => r.blockerId).filter(Boolean))
 
-      const excludedIds: number[] = [
-        Number(currentUser.id),
+      const excludedIds = [
+        Number(Number(currentUser.id)),
         ...followingIds,
         ...blockedIds,
         ...blockedMeIds,
-      ]
+      ].filter(Boolean) 
 
-      const suggestions = await User.query()
-        .whereNotIn('users.id' as any, excludedIds)
-        .orderByRaw('RANDOM()')
-        .limit(5)
+      const query = User.query().orderByRaw('RANDOM()').limit(5)
+
+      if (excludedIds.length > 0) {
+        query.whereNotIn('id', excludedIds)
+      }
+
+      const suggestions = await query
+
 
       view.share({ suggestions })
     } else {

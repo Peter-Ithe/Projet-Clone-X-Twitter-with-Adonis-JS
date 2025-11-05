@@ -4,6 +4,7 @@ import LikesController from '#controllers/likes_controller'
 import router from '@adonisjs/core/services/router'
 import { middleware } from '#start/kernel'
 import SocialController from '#controllers/socials_controller'
+import ProfilController from '#controllers/profils_controller'
 
 router.on('/').render('pages/landing').as('landing')
 router.get('/home', [TweetsController, 'home']).as('home').use([middleware.auth(), middleware.emailVerified(), middleware.suggestions()])
@@ -21,6 +22,12 @@ router
     router.post('/tweets/:id/retweet', [TweetsController, 'retweet']).as('tweets.retweet')
   })
   .use([middleware.auth(), middleware.emailVerified(), middleware.suggestions()])
+
+// start/routes.ts
+router.get('/profile/', [ProfilController, 'show']).as('profile.show').use([middleware.auth(), middleware.suggestions()])
+router.get('/profile/edit', [ProfilController, 'edit']).as('profile.edit').use([middleware.auth(), middleware.suggestions()])
+router.post('/profile/update', [ProfilController, 'update']).as('profile.update').use(middleware.auth())
+
 
 // Formulaire d'incription et de connexion
 router.get('/register', [AuthController, 'register']).as('auth.register')

@@ -33,3 +33,11 @@ export const loginValidator = vine.compile(
         password: vine.string().minLength(8),
     })
 )
+
+export const updateProfileValidator = vine.compile(
+  vine.object({
+    username: vine.string().trim().minLength(3).maxLength(50),
+    bio: vine.string().optional().nullable(),
+    avatar_url: vine.file({ extnames: ['jpg', 'png'], size: '10mb' }).optional().nullable(),
+  })
+)

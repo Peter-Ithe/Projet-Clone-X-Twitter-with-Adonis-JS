@@ -35,6 +35,19 @@ main {
     object-fit: cover;
     border-radius: 100%;
 }
+#photo-profil{
+    top: 60%;
+    margin-left: 20px;
+    position: absolute;
+    object-fit: cover;
+    border-radius: 100%;
+    width: 150px;
+    height: 150px;
+    border: 5px solid black;
+}
+.nav-profil{
+    color: #71767B;
+}
 .post-container{
   width: 100%;
   margin-top: 10px;
