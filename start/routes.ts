@@ -24,9 +24,10 @@ router
   .use([middleware.auth(), middleware.emailVerified(), middleware.suggestions()])
 
 // start/routes.ts
-router.get('/profile/', [ProfilController, 'show']).as('profile.show').use([middleware.auth(), middleware.suggestions()])
-router.get('/profile/edit', [ProfilController, 'edit']).as('profile.edit').use([middleware.auth(), middleware.suggestions()])
-router.post('/profile/update', [ProfilController, 'update']).as('profile.update').use(middleware.auth())
+router.get('/u/', [ProfilController, 'show']).as('profile.show').use([middleware.auth(), middleware.suggestions()])
+router.get('/u/edit', [ProfilController, 'edit']).as('profile.edit').use([middleware.auth(), middleware.suggestions()])
+router.post('/u/update', [ProfilController, 'update']).as('profile.update').use(middleware.auth())
+router.get('/u/:username', [ProfilController, 'showUser']).as('users.show').use([middleware.auth(), middleware.emailVerified(), middleware.suggestions()])
 
 
 // Formulaire d'incription et de connexion
