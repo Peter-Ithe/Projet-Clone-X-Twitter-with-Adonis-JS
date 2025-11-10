@@ -51,12 +51,7 @@ Elle permet la gestion complète d’un réseau social miniature : comptes utili
    node ace migration:run
    ```
 
-5. **Exécuter les seeders (utilisateurs et tweets de test)**
-   ```bash
-   node ace db:seed
-   ```
-
-6. **Lancer le serveur**
+5. **Lancer le serveur**
    ```bash
    node ace serve --watch
    ```
@@ -112,9 +107,6 @@ Elle permet la gestion complète d’un réseau social miniature : comptes utili
 │
 ├── database/
 │   ├── migrations/
-│   ├── seeders/
-│   │   ├── user_seeder.ts
-│   │   └── tweet_seeder.ts
 │
 ├── resources/views/
 │   ├── layouts/
@@ -131,23 +123,6 @@ Elle permet la gestion complète d’un réseau social miniature : comptes utili
 
 ---
 
-## 🧪 Identifiants de test (Seeders)
-
-Après avoir lancé :
-```bash
-node ace db:seed
-```
-
-Tu peux te connecter avec les utilisateurs suivants :
-
-| Rôle | Email | Mot de passe |
-|------|--------|--------------|
-| Utilisateur public | `john@example.com` | `password123` |
-| Utilisateur privé | `jane@example.com` | `password123` |
-| Admin (optionnel) | `admin@example.com` | `admin123` |
-
----
-
 ## 🧰 Commandes utiles
 
 | Action | Commande |
@@ -156,7 +131,6 @@ Tu peux te connecter avec les utilisateurs suivants :
 | Lancer les migrations | `node ace migration:run` |
 | Revenir en arrière | `node ace migration:rollback` |
 | Générer une clé app | `node ace generate:key` |
-| Exécuter les seeders | `node ace db:seed` |
 | Nettoyer la DB | `node ace migration:reset` |
 
 ---
@@ -169,3 +143,4 @@ Tu peux te connecter avec les utilisateurs suivants :
 
 ## 📜 Licence
 Projet de formation – utilisation libre à des fins pédagogiques.
+
